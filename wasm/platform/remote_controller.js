@@ -1,4 +1,5 @@
 function remoteControllerHandler(e) {
+  isGamepadActive = false;
   const keyCode = e.keyCode;
 
   switch (keyCode) {
@@ -21,7 +22,7 @@ function remoteControllerHandler(e) {
     case tvKey.KEY_ENTER:
     case tvKey.KEY_REMOTE_ENTER:
       // Select the current item
-      Navigation.select();
+      Navigation.accept();
       break;
     case tvKey.KEY_RETURN:
       // Go back or cancel the operation
@@ -40,12 +41,8 @@ function remoteControllerHandler(e) {
       tizen.tvaudiocontrol.setMute();
       break;
     case tvKey.KEY_CHANNEL_UP:
-      // Triggers the press action
-      Navigation.press();
-      break;
-    case tvKey.KEY_CHANNEL_DOWN:
-      // Triggers the switch action
-      Navigation.switch();
+      // Triggers the move action
+      Navigation.move();
       break;
     case tvKey.KEY_RED:
       // Terminate the connection
@@ -60,6 +57,7 @@ function remoteControllerHandler(e) {
       }
       break;
     default:
+      console.log('%c[remote_controller.js, remoteControllerHandler]', 'color: gray;', 'Key pressed: ' + keyCode);
       break;
   }
 }
